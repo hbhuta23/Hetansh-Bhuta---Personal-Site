@@ -24,7 +24,7 @@
       name: "Agnix", tag: "AUTOMATED PPC", status: "IN DEVELOPMENT",
       desc: "An automation layer for pay-per-click advertising. Agnix watches your campaigns around the clock — adjusting bids and budgets, catching waste, and surfacing what's actually working — so marketers stop babysitting dashboards and start trusting the numbers.",
       chips: ["AD AUTOMATION", "ANALYTICS", "PYTHON", "WEB"],
-      link: "", glyph: "radar"
+      link: "https://www.agnixads.com/", glyph: "radar"
     }
   ];
 
@@ -86,7 +86,26 @@
      INJECT — Projects
   --------------------------------------------------------- */
   var glyphs = {
-    radar: '<svg viewBox="0 0 200 200" fill="none" stroke="#ff8a3c" stroke-width="1.2"><circle cx="100" cy="100" r="78" opacity=".5"/><circle cx="100" cy="100" r="52" opacity=".4"/><circle cx="100" cy="100" r="26" opacity=".3"/><line x1="100" y1="100" x2="178" y2="100"/><path d="M100 100 L172 64 A80 80 0 0 0 100 22 Z" fill="#ff8a3c" opacity=".12" stroke="none"/><circle cx="148" cy="72" r="3.5" fill="#ff8a3c" stroke="none"/><circle cx="64" cy="132" r="2.5" fill="#5fb3bd" stroke="none"/><circle cx="120" cy="150" r="2" fill="#f4ead8" stroke="none"/></svg>'
+    radar: '<svg viewBox="0 0 200 200" fill="none">' +
+      '<circle cx="100" cy="100" r="78" stroke="#ff8a3c" stroke-width="1.2" opacity=".5"/>' +
+      '<circle cx="100" cy="100" r="52" stroke="#ff8a3c" stroke-width="1.2" opacity=".4"/>' +
+      '<circle cx="100" cy="100" r="26" stroke="#ff8a3c" stroke-width="1.2" opacity=".3"/>' +
+      '<line x1="22" y1="100" x2="178" y2="100" stroke="#ff8a3c" stroke-width="1" opacity=".25"/>' +
+      '<line x1="100" y1="22" x2="100" y2="178" stroke="#ff8a3c" stroke-width="1" opacity=".25"/>' +
+      '<g class="radar-sweep">' +
+        '<path d="M100 100 L178 100 A78 78 0 0 0 139 32 Z" fill="url(#sweepG)"/>' +
+        '<line x1="100" y1="100" x2="178" y2="100" stroke="#ffb070" stroke-width="1.6"/>' +
+      '</g>' +
+      '<circle cx="64" cy="132" r="2.5" fill="#5fb3bd"/>' +
+      '<circle cx="120" cy="150" r="2" fill="#f4ead8"/>' +
+      '<a class="radar-blip" href="https://www.agnixads.com/" target="_blank" rel="noopener">' +
+        '<title>Open Agnix \u2192 agnixads.com</title>' +
+        '<circle class="blip-ring" cx="148" cy="72"/>' +
+        '<circle class="blip-core" cx="148" cy="72" r="4.5"/>' +
+        '<circle class="blip-hit" cx="148" cy="72" r="20"/>' +
+      '</a>' +
+      '<defs><radialGradient id="sweepG" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(100 100) scale(78)"><stop offset="0" stop-color="#ff8a3c" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient></defs>' +
+    '</svg>'
   };
   var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>';
   var projList = document.getElementById("projList");
@@ -192,7 +211,6 @@
   --------------------------------------------------------- */
   var placeEl = document.getElementById("place"),
       coordEl = document.getElementById("coord"),
-      sceneIdxEl = document.getElementById("scene-idx"),
       altEl = document.getElementById("alt"),
       tcEl = document.getElementById("tc"),
       barFill = document.getElementById("flightbar-fill");
@@ -207,9 +225,37 @@
       var el = scenes[idx];
       placeEl.innerHTML = el.getAttribute("data-place") || "—";
       coordEl.innerHTML = el.getAttribute("data-coord") || "—";
-      sceneIdxEl.textContent = String(idx + 1).padStart(2, "0") + " / " + String(scenes.length).padStart(2, "0");
     }
   }
+
+  // CONTACT button — animated descent to the touchdown section
+  var contactBtn = document.getElementById("contactBtn");
+  var descent = document.getElementById("descent");
+  var flying = false;
+  function flyToContact() {
+    if (flying) return; flying = true;
+    var target = document.getElementById("contact");
+    var startY = window.scrollY;
+    var endY = target.offsetTop;
+    var dist = endY - startY;
+    if (Math.abs(dist) < 4) { flying = false; return; }
+    if (descent) descent.classList.add("on");
+    if (REDUCED) {
+      window.scrollTo(0, endY);
+      setTimeout(function () { if (descent) descent.classList.remove("on"); flying = false; }, 200);
+      return;
+    }
+    var dur = 1300, t0 = performance.now();
+    function step(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, startY + dist * e);
+      if (p < 1) requestAnimationFrame(step);
+      else setTimeout(function () { if (descent) descent.classList.remove("on"); flying = false; }, 350);
+    }
+    requestAnimationFrame(step);
+  }
+  if (contactBtn) contactBtn.addEventListener("click", flyToContact);
 
   // timecode
   var t0 = Date.now();
