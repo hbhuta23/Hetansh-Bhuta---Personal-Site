@@ -240,8 +240,8 @@ h1.display .ln:last-child{ font-style:italic; font-weight:400; color:var(--cream
   font-size:clamp(32px,5.6vw,76px); max-width:18ch; margin-bottom:64px;
 }
 #about blockquote em{ color:var(--ember); }
-.about-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:38px 70px; max-width:920px; margin-left:auto; }
-.about-grid p{ font-size:clamp(15px,1.5vw,18px); color:var(--cream-2); font-weight:300; line-height:1.7; }
+.about-grid{ display:flex; flex-direction:column; gap:30px; max-width:74ch; margin-left:0; }
+.about-grid p{ font-size:clamp(16px,1.5vw,19px); color:var(--cream-2); font-weight:300; line-height:1.75; }
 .about-grid em{ color:var(--cream); font-style:italic; }
 
 /* ============ JOURNEY — flight strip ============ */
