@@ -145,13 +145,14 @@
      INJECT — Gallery
   --------------------------------------------------------- */
   var galTrack = document.getElementById("galTrack");
-  function frameSize(w) {
-    // landscape-ish frames, height bounded to viewport
-    var h = Math.round(Math.min(w * 0.62, window.innerHeight * 0.62));
-    return { w: Math.min(w, window.innerWidth * 0.82), h: h };
+  function frameSize() {
+    // every frame is the SAME block: one landscape size, bounded to viewport
+    var w = Math.min(720, Math.round(window.innerWidth * 0.82));
+    var h = Math.min(Math.round(w * 0.66), Math.round(window.innerHeight * 0.62));
+    return { w: w, h: h };
   }
   GALLERY.forEach(function (g) {
-    var sz = frameSize(g.w || 700);
+    var sz = frameSize();
     var el = document.createElement("figure");
     el.className = "frame"; el.setAttribute("data-tilt", "");
     el.style.width = sz.w + "px"; el.style.height = sz.h + "px";
@@ -165,7 +166,7 @@
   });
   for (var e = 0; e < EMPTY_SLOTS; e++) {
     var em = document.createElement("figure");
-    var s2 = frameSize(520);
+    var s2 = frameSize();
     em.className = "frame empty";
     em.style.width = s2.w + "px"; em.style.height = s2.h + "px";
     em.innerHTML = '<span class="plus"><b>+</b>AWAITING UPLOAD</span>';
