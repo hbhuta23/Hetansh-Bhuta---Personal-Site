@@ -1,0 +1,13 @@
+# Source HTML lives at index.html; this is the original named copy.
+Hetansh Bhuta.html
+
+# Design-tool scaffolding — not used by the live site.
+_adherence.oxlintrc.json
+_ds_bundle.js
+_ds_manifest.json
+screenshots/
+
+# Raw source material / duplicate fonts not referenced by the site.
+# (The site loads fonts from assets/fonts/ — these top-level copies are unused.)
+uploads/
+fonts/

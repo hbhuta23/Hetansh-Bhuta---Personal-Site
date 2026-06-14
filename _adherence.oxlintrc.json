@@ -1,0 +1,96 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "site.js"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Bodoni Moda|Hanken Grotesk|JetBrains Mono))/i]",
+        "message": "Font not provided by the design system. Available: Bodoni Moda, Hanken Grotesk, JetBrains Mono."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--char",
+      "--cream",
+      "--cream-2",
+      "--dim",
+      "--dim-2",
+      "--ease",
+      "--ease-out",
+      "--ember",
+      "--ember-2",
+      "--ember-deep",
+      "--f-body",
+      "--f-disp",
+      "--f-mono",
+      "--ink",
+      "--ink-2",
+      "--line",
+      "--line-2",
+      "--teal"
+    ],
+    "tokenKinds": {
+      "--ink": "color",
+      "--ink-2": "color",
+      "--char": "color",
+      "--cream": "color",
+      "--cream-2": "color",
+      "--dim": "color",
+      "--dim-2": "color",
+      "--ember": "color",
+      "--ember-2": "color",
+      "--ember-deep": "color",
+      "--teal": "color",
+      "--line": "color",
+      "--line-2": "color",
+      "--f-disp": "font",
+      "--f-body": "font",
+      "--f-mono": "font",
+      "--ease": "other",
+      "--ease-out": "other"
+    },
+    "fontFamilies": [
+      "Bodoni Moda",
+      "Hanken Grotesk",
+      "JetBrains Mono"
+    ]
+  }
+}
