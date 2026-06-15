@@ -58,6 +58,26 @@
   font-style: normal;
 }
 
+@font-face{
+  font-family: "TF Exposure VF";
+  src: url("assets/fonts/TFExposureVF.woff2") format("woff2-variations"),
+       url("assets/fonts/TFExposureVF.woff2") format("woff2"),
+       url("assets/fonts/TFExposureVF.ttf") format("truetype-variations"),
+       url("assets/fonts/TFExposureVF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "TF Exposure Fallback";
+  src: url("assets/fonts/TFExposureFallback.woff2") format("woff2"),
+       url("assets/fonts/TFExposureFallback.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root{
   --ink:        #0c0907;
   --ink-2:      #14100b;
@@ -76,6 +96,7 @@
   --f-disp: "Bodoni Moda", Georgia, serif;   /* @kind font */
   --f-body: "Hanken Grotesk", system-ui, sans-serif;  /* @kind font */
   --f-mono: "JetBrains Mono", ui-monospace, monospace;  /* @kind font */
+  --f-title: "TF Exposure VF", "TF Exposure Fallback", serif;  /* @kind font */
 
   --ease: cubic-bezier(.22,.61,.36,1);   /* @kind other */
   --ease-out: cubic-bezier(.16,1,.3,1);  /* @kind other */
@@ -97,6 +118,12 @@ body{
 img{ display:block; max-width:100%; }
 .mono{ font-family:var(--f-mono); font-weight:400; letter-spacing:.12em; }
 .display{ font-family:var(--f-disp); font-weight:400; }
+/* Section titles use TF Exposure (hero name keeps Bodoni) */
+#about blockquote.display,
+.journey-head .display,
+.proj-h,
+.gal-h,
+.contact-h{ font-family:var(--f-title); }
 .dim{ color:var(--dim); }
 em{ font-style:italic; }
 
@@ -210,17 +237,17 @@ main{ position:relative; z-index:10; }
     radial-gradient(120% 70% at 50% 120%, rgba(12,9,7,.7), transparent 60%);
 }
 .hero-copy{ position:relative; z-index:2; text-align:center; padding:0 6vw; will-change:transform,opacity; }
-.hero-copy .kicker{ display:inline-flex; align-items:center; gap:10px; font-size:11px; color:var(--cream-2); margin-bottom:30px; padding:7px 16px; border:1px solid var(--line); border-radius:100px; backdrop-filter:blur(4px); background:rgba(12,9,7,.18); }
+.hero-copy .kicker{ display:inline-flex; align-items:center; gap:10px; font-size:11px; color:var(--cream-2); margin-bottom:22px; padding:7px 16px; border:1px solid var(--line); border-radius:100px; backdrop-filter:blur(4px); background:rgba(12,9,7,.18); }
 .hero-copy .kicker .dot{ width:7px; height:7px; border-radius:50%; background:var(--ember); box-shadow:0 0 10px var(--ember); }
 h1.display{
   font-weight:500; line-height:.92; letter-spacing:-.01em;
-  font-size:clamp(62px, 16vw, 230px);
+  font-size:clamp(58px, 15vw, 208px);
   text-shadow:0 8px 60px rgba(0,0,0,.5);
 }
 h1.display .ln{ display:block; }
 h1.display .ln:last-child{ font-style:italic; font-weight:400; color:var(--cream); }
-.lede{ margin:30px auto 0; max-width:30ch; font-size:clamp(16px,2.1vw,23px); color:var(--cream-2); font-weight:300; line-height:1.55; text-shadow:0 2px 20px rgba(0,0,0,.6); }
-.scrollcue{ margin-top:54px; display:inline-flex; flex-direction:column; align-items:center; gap:14px; font-size:10px; color:var(--dim); }
+.lede{ margin:24px auto 0; max-width:30ch; font-size:clamp(16px,2.1vw,23px); color:var(--cream-2); font-weight:300; line-height:1.55; text-shadow:0 2px 20px rgba(0,0,0,.6); }
+.scrollcue{ margin-top:34px; display:inline-flex; flex-direction:column; align-items:center; gap:14px; font-size:10px; color:var(--dim); }
 .scrollcue i{ width:1px; height:46px; background:linear-gradient(var(--ember),transparent); position:relative; overflow:hidden; }
 .scrollcue i::after{ content:""; position:absolute; top:-46px; left:0; width:1px; height:46px; background:var(--cream); animation:drop 2s var(--ease) infinite; }
 @keyframes drop{ 0%{transform:translateY(0)} 60%,100%{transform:translateY(92px)} }
