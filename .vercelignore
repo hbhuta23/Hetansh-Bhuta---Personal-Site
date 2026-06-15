@@ -14,3 +14,6 @@ screenshots/
 # (The site loads fonts from assets/fonts/ — these top-level copies are unused.)
 uploads/
 fonts/
+
+# Raw full-res drone exports — the optimized dji1–3 web copies are what the site serves.
+assets/photos/dji_fly_*

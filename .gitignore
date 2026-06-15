@@ -2,3 +2,6 @@
 .vercel/
 node_modules/
 *.log
+
+# Raw full-res drone exports (multi-MB); site uses optimized assets/photos/dji1-3.*
+assets/photos/dji_fly_*

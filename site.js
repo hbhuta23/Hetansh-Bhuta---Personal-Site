@@ -13,30 +13,44 @@
      DATA — easy to edit & grow
   --------------------------------------------------------- */
   var STOPS = [
-    { frac: .05, year: "2019", city: "Touchdown, USA", note: "A one-way ticket out of Mumbai and a whole lot of unknowns. The flight that started everything.", coord: "FROM 19.07°N 72.87°E", side: "below" },
-    { frac: .40, year: "2023", city: "Tampa, Florida", note: "Started Computer Science at the University of South Florida. Coastline, open sky, and the year the drone really took off.", coord: "USF · 28.06°N 82.41°W", side: "above" },
-    { frac: .72, year: "2025", city: "Cap & Gown", note: "Graduated from USF. Diploma in one hand, a folder of half-built ideas in the other.", coord: "GRADUATED · USF", side: "below" },
-    { frac: .97, year: "2026", city: "Atlanta, Georgia", note: "Began my M.S. at Georgia Tech — chasing harder problems and better light.", coord: "GA TECH · 33.78°N 84.40°W", side: "above" }
+    { year: "2023 – 2025", org: "University of South Florida", role: "Tampa, FL · B.S. Computer Science",
+      note: "Built the foundational knowledge for backend architecture, multi-phase database design, and data structures. Transitioned from core academic concepts to engineering scalable software.",
+      stack: "Java, C++, SQL, PostgreSQL" },
+    { year: "2024", org: "CyberWeb Hotels", role: "Machine Learning & AI Intern",
+      note: "Engineered NLP-driven automation tools and AI chatbots deployed across 15+ properties. Focused on processing natural language data to automate customer service workflows and reduce manual data entry.",
+      stack: "Python, NLP, Data Extraction APIs" },
+    { year: "2025", org: "Moffitt Cancer Center", role: "Tampa, FL · Undergraduate Researcher",
+      note: "Developed reinforcement learning agents to detect and correct model drift in mammography algorithms. Optimized performance and maintained accuracy across a pipeline of over 1 million medical records.",
+      stack: "PyTorch, Python, Statistical Process Control" },
+    { year: "2026 – Present", org: "Raymond James", role: "Tampa, FL · Software Developer (RCS)",
+      note: "Architecting AI-driven microservices to enhance internal financial products. Integrating Large Language Models (LLMs) into enterprise software pipelines with a strict focus on system reliability, automation, and data security.",
+      stack: "Python, LLMs, Enterprise APIs, Microservices" },
+    { year: "2026 – Present", org: "Georgia Tech", role: "Atlanta, GA · M.S. Computer Science",
+      note: "Pursuing advanced coursework in Artificial Intelligence. Focused on designing autonomous AI agents, implementing complex search algorithms, and mastering scalable machine learning concepts.",
+      stack: "Advanced AI, Minimax Algorithms, Search Heuristics" }
   ];
 
   var PROJECTS = [
     {
       name: "Agnix", tag: "AUTOMATED PPC", status: "IN DEVELOPMENT",
       desc: "An automation layer for pay-per-click advertising. Agnix watches your campaigns around the clock — adjusting bids and budgets, catching waste, and surfacing what's actually working — so marketers stop babysitting dashboards and start trusting the numbers.",
-      chips: ["AD AUTOMATION", "ANALYTICS", "PYTHON", "WEB"],
+      chips: [],
       link: "https://www.agnixads.com/", glyph: "radar"
     }
   ];
 
   // Gallery — drop new images in assets/photos/ and add a row here.
   var GALLERY = [
-    { src: "assets/photos/lighthouse.jpg", thumb: "assets/photos/lighthouse-med.jpg", cap: "Ponce Inlet, FL", geo: "29.08°N 80.93°W · GOLDEN HOUR", w: 760, badge: "01" },
-    { src: "assets/photos/oregon.jpg", thumb: "assets/photos/oregon-med.jpg", cap: "Cape Cove, Oregon", geo: "44.13°N 124.12°W · PACIFIC NW", w: 800, badge: "02" },
-    { src: "assets/photos/rockies.jpg", thumb: "assets/photos/rockies-med.jpg", cap: "Blue hour, high country", geo: "COLORADO ROCKIES · DUSK", w: 740, badge: "03" },
-    { src: "assets/photos/manhattan.jpg", thumb: "assets/photos/manhattan-med.jpg", cap: "Manhattan after dark", geo: "40.76°N 73.98°W · NEW YORK", w: 820, badge: "04" }
+    { src: "assets/photos/lighthouse.jpg", thumb: "assets/photos/lighthouse-med.jpg", cap: "Ponce Inlet, FL", geo: "29.08°N 80.93°W · GOLDEN HOUR", badge: "01" },
+    { src: "assets/photos/oregon.jpg", thumb: "assets/photos/oregon-med.jpg", cap: "Cape Cove, Oregon", geo: "44.13°N 124.12°W · PACIFIC NW", badge: "02" },
+    { src: "assets/photos/rockies.jpg", thumb: "assets/photos/rockies-med.jpg", cap: "Blue hour, high country", geo: "COLORADO ROCKIES · DUSK", badge: "03" },
+    { src: "assets/photos/manhattan.jpg", thumb: "assets/photos/manhattan-med.jpg", cap: "Manhattan after dark", geo: "40.76°N 73.98°W · NEW YORK", badge: "04" },
+    { src: "assets/photos/dji1.jpg", thumb: "assets/photos/dji1-med.jpg", cap: "Evening flight", geo: "MAR 2025 · DRONE", badge: "05" },
+    { src: "assets/photos/dji2.jpg", thumb: "assets/photos/dji2-med.jpg", cap: "Midday flight", geo: "MAY 2025 · DRONE", badge: "06" },
+    { src: "assets/photos/dji3.jpg", thumb: "assets/photos/dji3-med.jpg", cap: "Last light", geo: "JUL 2025 · DRONE", badge: "07" }
   ];
   // How many "awaiting upload" slots to show as an invitation to add more.
-  var EMPTY_SLOTS = 1;
+  var EMPTY_SLOTS = 0;
 
   /* ---------------------------------------------------------
      INJECT — Journey stops
@@ -56,9 +70,10 @@
       '<span class="leg-node"></span>' +
       '<div class="leg-card">' +
         '<div class="leg-year">' + s.year + '</div>' +
-        '<div class="leg-city">' + s.city + '</div>' +
+        '<div class="leg-city">' + s.org + '</div>' +
+        '<div class="leg-role">' + s.role + '</div>' +
         '<div class="leg-note">' + s.note + '</div>' +
-        '<div class="leg-coord">' + s.coord + '</div>' +
+        '<div class="leg-coord"><b>Tech Stack:</b> ' + s.stack + '</div>' +
       '</div>';
     legsEl.appendChild(el);
     legNodes.push(el);
@@ -129,7 +144,7 @@
           '<a class="proj-iconlink" href="' + iconHref + '"' + iconAttrs + ' aria-label="' + iconTitle + '" title="' + iconTitle + '">' + ICON_LINK + '</a>' +
         '</div>' +
         '<div class="proj-desc">' + p.desc + '</div>' +
-        '<div class="proj-meta">' + p.chips.map(function (c) { return '<span class="chip">' + c + '</span>'; }).join("") + '</div>' +
+        (p.chips && p.chips.length ? '<div class="proj-meta">' + p.chips.map(function (c) { return '<span class="chip">' + c + '</span>'; }).join("") + '</div>' : '') +
         linkHtml +
       '</div>' +
       '<div class="proj-visual coming"><div class="proj-glyph">' + (glyphs[p.glyph] || "") + '</div></div>';
