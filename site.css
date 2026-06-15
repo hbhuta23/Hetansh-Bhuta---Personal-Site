@@ -338,6 +338,7 @@ h1.display .ln:last-child{ font-style:italic; font-weight:400; color:var(--cream
   transition:transform .6s var(--ease-out), border-color .4s, box-shadow .6s;
   will-change:transform; transform-style:preserve-3d;
 }
+.frame picture{ display:block; width:100%; height:100%; }
 .frame img{ width:100%; height:100%; object-fit:cover; transition:transform 1.1s var(--ease-out), filter .6s; }
 .frame:hover{ border-color:rgba(255,138,60,.45); box-shadow:0 40px 90px -50px rgba(0,0,0,.95); }
 .frame:hover img{ transform:scale(1.06); }

@@ -45,9 +45,9 @@
     { src: "assets/photos/oregon.jpg", thumb: "assets/photos/oregon-med.jpg", cap: "Cape Cove, Oregon", geo: "44.13°N 124.12°W · PACIFIC NW", badge: "02" },
     { src: "assets/photos/rockies.jpg", thumb: "assets/photos/rockies-med.jpg", cap: "Blue hour, high country", geo: "COLORADO ROCKIES · DUSK", badge: "03" },
     { src: "assets/photos/manhattan.jpg", thumb: "assets/photos/manhattan-med.jpg", cap: "Manhattan after dark", geo: "40.76°N 73.98°W · NEW YORK", badge: "04" },
-    { src: "assets/photos/dji1.jpg", thumb: "assets/photos/dji1-med.jpg", cap: "Evening flight", geo: "MAR 2025 · DRONE", badge: "05" },
-    { src: "assets/photos/dji2.jpg", thumb: "assets/photos/dji2-med.jpg", cap: "Midday flight", geo: "MAY 2025 · DRONE", badge: "06" },
-    { src: "assets/photos/dji3.jpg", thumb: "assets/photos/dji3-med.jpg", cap: "Last light", geo: "JUL 2025 · DRONE", badge: "07" }
+    { src: "assets/photos/dji1.jpg", thumb: "assets/photos/dji1-med.jpg", cap: "Bean Point, Anna Maria Island", geo: "27.538°N 82.748°W · GOLDEN HOUR · ALT 38M", badge: "05" },
+    { src: "assets/photos/dji2.jpg", thumb: "assets/photos/dji2-med.jpg", cap: "Pistol River, Oregon", geo: "42.192°N 124.371°W · GOLD BEACH · ALT 92M", badge: "06" },
+    { src: "assets/photos/dji3.jpg", thumb: "assets/photos/dji3-med.jpg", cap: "Indian Rocks Beach, FL", geo: "27.735°N 82.752°W · SUNSET · ALT 40M", badge: "07" }
   ];
   // How many "awaiting upload" slots to show as an invitation to add more.
   var EMPTY_SLOTS = 0;
@@ -160,6 +160,8 @@
      INJECT — Gallery
   --------------------------------------------------------- */
   var galTrack = document.getElementById("galTrack");
+  // swap a .jpg/.png path for its .webp sibling (we ship both)
+  function webp(p) { return p.replace(/\.(jpe?g|png)$/i, ".webp"); }
   function frameSize() {
     // every frame is the SAME block: one landscape size, bounded to viewport
     var w = Math.min(720, Math.round(window.innerWidth * 0.82));
@@ -175,7 +177,10 @@
     el.setAttribute("data-cap", g.cap + "  ·  " + g.geo);
     el.innerHTML =
       (g.badge ? '<span class="badge">FRAME ' + g.badge + '</span>' : '') +
-      '<img src="' + (g.thumb || g.src) + '" alt="' + g.cap + '" loading="lazy" />' +
+      '<picture>' +
+        '<source srcset="' + webp(g.thumb || g.src) + '" type="image/webp" />' +
+        '<img src="' + (g.thumb || g.src) + '" alt="' + g.cap + '" loading="lazy" />' +
+      '</picture>' +
       '<figcaption class="meta"><span class="cap">' + g.cap + '</span><span class="geo">' + g.geo + '</span></figcaption>';
     galTrack.appendChild(el);
   });
@@ -198,7 +203,9 @@
   galTrack.addEventListener("click", function (ev) {
     var f = ev.target.closest(".frame");
     if (!f || f.classList.contains("empty")) return;
-    lbImg.src = f.getAttribute("data-full");
+    var full = f.getAttribute("data-full");
+    lbImg.onerror = function () { lbImg.onerror = null; lbImg.src = full; }; // fall back to JPEG
+    lbImg.src = webp(full);
     lbCap.textContent = f.getAttribute("data-cap");
     lb.classList.add("on"); lb.setAttribute("aria-hidden", "false");
   });
